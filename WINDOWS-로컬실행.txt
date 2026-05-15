@@ -1,0 +1,33 @@
+DriveHub — Windows 로컬 실행 (404 방지)
+========================================
+
+■ 왜 404가 났나
+  - CMD 프롬프트가 C:\Users\user 인 상태에서
+    php -S localhost:8080 만 실행하면
+    "문서 루트"가 사용자 폴더라 index.php가 없음 → Not Found.
+
+■ 올바른 방법 (권장)
+  1) 프로젝트 폴더에서 start-server.bat 더블클릭
+     → 내부에서  php -S localhost:8080 -t public router.php  실행
+
+  2) 또는 CMD에서 프로젝트 "루트"로 간 뒤:
+     cd /d "C:\Users\user\Documents\Flippa 여기에 판매\car-community-php-structure"
+     php -S localhost:8080 -t public router.php
+
+■ 브라우저
+  http://localhost:8080/
+
+■ HTTP 500 / health.php 에 Unknown database 'drivehub'
+  → DB가 아직 없음. 프로젝트 루트에서 setup-drivehub-db.bat 더블클릭
+     (XAMPP MySQL 포트 3307 기준. 3306이면 배치 파일 안 PORT 수정)
+  또는 CMD:
+     "C:\xampp\mysql\bin\mysql.exe" -P 3307 -u root -e "CREATE DATABASE IF NOT EXISTS drivehub CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+     "C:\xampp\mysql\bin\mysql.exe" -P 3307 -u root drivehub ^< database\schema.sql
+
+■ MySQL(XAMPP)
+  MySQL Start 후 DB drivehub 생성, database\schema.sql 임포트
+  포트 3307이면 config\database.php 가 3306 실패 시 3307 자동 시도
+
+■ Apache(80번)로 볼 때
+  가상 호스트로 public 을 가리키거나
+  http://localhost/.../public/index.php 형태로 엽니다.

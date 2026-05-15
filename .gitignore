@@ -1,0 +1,26 @@
+config/database.local.php
+
+# Runtime & local
+/cache/
+/logs/
+/uploads/
+/.env
+.env
+.env.*
+
+# Dependencies
+/node_modules/
+/vendor/
+
+# Archives & OS
+*.zip
+Thumbs.db
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+
+# SQL dumps (keep schema for setup)
+*.sql
+!database/schema.sql
